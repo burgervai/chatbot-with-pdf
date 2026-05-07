@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "name": "pdf-intelligence-frontend",
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ],
+  "env": {
+    "VITE_API_URL": "@pdf-api-url"
+  },
+  "build": {
+    "env": {
+      "VITE_API_URL": "@pdf-api-url"
+    }
+  }
+}

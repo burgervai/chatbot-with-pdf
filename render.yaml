@@ -1,0 +1,22 @@
+services:
+  # Backend API Service
+  - type: web
+    name: pdf-intelligence-api
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: DATA_DIR
+        value: /opt/render/project/data
+      - key: VECTOR_DB_DIR
+        value: /opt/render/project/vector_db
+    directories:
+      - path: data
+        mountPath: /opt/render/project/data
+      - path: vector_db
+        mountPath: /opt/render/project/vector_db
+    autoDeploy: yes

@@ -1,0 +1,35 @@
+# PDF Intelligence System - Requirements
+
+# Core dependencies
+fastapi>=0.100.0
+uvicorn>=0.22.0
+pydantic>=2.0.0
+
+# PDF processing
+PyMuPDF>=1.23.0
+
+# OCR (optional - install if needed)
+pytesseract>=0.3.10
+Pillow>=10.0.0
+
+# Text processing & embeddings
+sentence-transformers>=2.2.0
+numpy>=1.24.0
+
+# Vector database
+faiss-cpu>=1.7.4
+
+# LLM
+groq>=0.4.0
+
+# Utilities
+python-multipart>=0.0.6
+python-dotenv>=1.0.0
+
+# Development
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+httpx>=0.24.0
+
+# Type checking
+mypy>=1.4.0
